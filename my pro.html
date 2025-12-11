@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyago – Animated Responsive UI</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1800') center/cover no-repeat fixed;
+      overflow-x: hidden;
+      color: white;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 22px 60px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.20);
+    }
+
+    .navbar a {
+      margin: 0 20px;
+      font-weight: 500;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      opacity: 0.7;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      margin-top: 150px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* BUTTONS */
+    .search-buttons button {
+      margin: 15px;
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(6px);
+      color: white;
+      transition: 0.3s;
+    }
+
+    .search-buttons button:hover {
+      background: rgba(255,255,255,0.45);
+      transform: translateY(-5px);
+    }
+
+    /* CARDS */
+    .cards-section {
+      margin-top: 80px;
+      text-align: center;
+    }
+
+    .cards-title {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .card {
+      width: 280px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.10);
+      box-shadow: 0px 12px 30px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0px 18px 35px rgba(0,0,0,0.45);
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .info {
+      padding: 20px;
+    }
+
+    .info h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .info p {
+      opacity: 0.8;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .info strong {
+      font-size: 18px;
+      color: #ffeaa7;
+    }
+
+    /* PARTNERS */
+    .footer-logos {
+      margin-top: 80px;
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      opacity: 0.85;
+      padding-bottom: 60px;
+      font-size: 20px;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 18px 20px;
+      }
+
+      .navbar a {
+        margin: 0 10px;
+        font-size: 14px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar" data-aos="fade-down">
+    <div>
+      <a href="#">Homepage</a>
+      <a href="#">Vacation</a>
+      <a href="#">Hotels</a>
+      <a href="#">Car Rental</a>
+    </div>
+    <div>
+      <a href="#">Kyoto, Japan</a>
+      <a href="#" style="padding:10px 22px;background:white;color:black;border-radius:22px;font-weight:600;">Register</a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <div class="hero" data-aos="zoom-in">
+    <h1>Start Your Journey to Your Dream Destination</h1>
+    <p>Discover breathtaking locations, plan effortlessly, and create memories.</p>
+
+    <div class="search-buttons">
+      <button data-aos="fade-up">Hotels</button>
+      <button data-aos="fade-up" data-aos-delay="150">Car Rental</button>
+      <button data-aos="fade-up" data-aos-delay="300">Events</button>
+    </div>
+  </div>
+
+  <!-- CARDS SECTION -->
+  <div class="cards-section">
+    <div class="cards-title" data-aos="fade-up">Best Hotels in Kyoto, Japan</div>
+
+    <div class="cards">
+
+      <!-- AUTO IMAGE GENERATED BY UNSPLASH -->
+      <div class="card" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=900" />
+        <div class="info">
+          <h3>Sakura Haven Kyoto</h3>
+          <p>Beautiful luxury stay in central Kyoto.</p>
+          <strong>$180/night</strong>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-up" data-aos-delay="150">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=900" />
+        <div class="info">
+          <h3>Kyoto Ryokan Stay</h3>
+          <p>Traditional Japanese rooms & peaceful views.</p>
+          <strong>$66/night</strong>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900" />
+        <div class="info">
+          <h3>Night View Resort</h3>
+          <p>Perfect for families & group vacations.</p>
+          <strong>$205/night</strong>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-up" data-aos-delay="450">
+        <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?w=900" />
+        <div class="info">
+          <h3>Kyoto Luxury Stay</h3>
+          <p>Modern design with premium comfort.</p>
+          <strong>$120/night</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PARTNERS -->
+  <div class="footer-logos" data-aos="fade-up">
+    <span>Booking.com</span>
+    <span>Airbnb</span>
+    <span>Expedia</span>
+    <span>Tripadvisor</span>
+    <span>Outdoorsy</span>
+  </div>
+
+  <!-- AOS SCRIPT -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1200 });
+  </script>
+
+</body>
+</html>
